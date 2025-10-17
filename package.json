@@ -6,22 +6,48 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:init": "node scripts/init-db.js",
+    "db:reset": "rm -f database/boat_booking_dev.db && npm run db:init",
+    "daily": "bash scripts/daily-track.sh",
+    "daily:py": "python3 scripts/daily_track.py",
+    "daily:quick": "bash -c 'DATE=$(date +\"%Y-%m-%d-%H%M\"); echo \"# 📅 Daily Summary - $(date +\"%B %d, %Y\")\\n**Project:** Boat Booking Service\\n**Session:** Quick Entry\\n**Focus:** [Add focus here]\\n\\n## ✅ **Accomplishments**\\n- [x] [Add accomplishments]\\n\\n## 🔧 **Technical Changes**\\n- [Add changes]\\n\\n## 🎯 **Next Session**\\n**Priority:** [Add priority]\\n\\n---\\n**Generated:** $(date +\"%Y-%m-%d %H:%M:%S\")\" > docs/daily-summaries/daily-summary-$DATE.md && echo \"✅ Quick summary created: docs/daily-summaries/daily-summary-$DATE.md\"'",
+    "weekly": "bash -c 'WEEK=$(date +\"%U\"); YEAR=$(date +\"%Y\"); mkdir -p docs/weekly-reports; echo \"# 📅 Weekly Summary - Week $WEEK $YEAR\\n**Generated:** $(date +\"%Y-%m-%d %H:%M:%S\")\" > docs/weekly-reports/week-$WEEK-$YEAR-summary.md && echo \"✅ Weekly summary created: docs/weekly-reports/week-$WEEK-$YEAR-summary.md\"'"
   },
   "dependencies": {
+    "@auth/pg-adapter": "^1.11.0",
+    "@headlessui/react": "^2.2.9",
+    "@line/bot-sdk": "^10.3.0",
+    "@paypal/checkout-server-sdk": "^1.0.3",
+    "@paypal/paypal-server-sdk": "^1.1.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/nodemailer": "^7.0.2",
+    "@types/pg": "^8.15.5",
+    "@types/sqlite3": "^3.1.11",
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "google-auth-library": "^10.4.0",
+    "googleapis": "^162.0.0",
+    "lucide-react": "^0.545.0",
+    "next": "15.5.5",
+    "next-auth": "^4.24.11",
+    "nodemailer": "^6.10.1",
+    "pg": "^8.16.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.5"
+    "sqlite3": "^5.1.7",
+    "twilio": "^5.10.3"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.5.5",
-    "@eslint/eslintrc": "^3"
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

@@ -1,0 +1,97 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Dev Server",
+			"type": "shell",
+			"command": "npm run dev",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Daily Tracking - Interactive",
+			"type": "shell",
+			"command": "bash",
+			"args": ["scripts/daily-track.sh"],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"problemMatcher": [],
+			"detail": "Interactive daily tracking with shell script"
+		},
+		{
+			"label": "Daily Tracking - Python",
+			"type": "shell",
+			"command": "python3",
+			"args": ["scripts/daily_track.py"],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"problemMatcher": [],
+			"detail": "Interactive daily tracking with Python script"
+		},
+		{
+			"label": "Daily Tracking - Quick",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"DATE=$(date +'%Y-%m-%d-%H%M'); echo '# 📅 Daily Summary - '$(date +'%B %d, %Y')' \n**Project:** Boat Booking Service\n**Session:** Quick Entry\n**Focus:** [Add focus here]\n\n## ✅ **Accomplishments**\n- [x] [Add accomplishments]\n\n## 🔧 **Technical Changes**\n- [Add changes]\n\n## 🎯 **Next Session**\n**Priority:** [Add priority]\n\n---\n**Generated:** '$(date +'%Y-%m-%d %H:%M:%S')' | tee docs/daily-summaries/daily-summary-$DATE.md && echo '\n✅ Quick summary created: docs/daily-summaries/daily-summary-'$DATE'.md' && code docs/daily-summaries/daily-summary-$DATE.md"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"problemMatcher": [],
+			"detail": "Quick daily summary template creation"
+		},
+		{
+			"label": "View Latest Daily Summary",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"LATEST=$(ls -t docs/daily-summaries/daily-summary-*.md | head -1); echo 'Opening: '$LATEST; code \"$LATEST\""
+			],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "silent",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": [],
+			"detail": "Open the most recent daily summary"
+		},
+		{
+			"label": "Weekly Summary Generator",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-c",
+				"WEEK=$(date +'%U'); YEAR=$(date +'%Y'); FILENAME=\"docs/weekly-reports/week-$WEEK-$YEAR-summary.md\"; echo '# 📅 Weekly Summary - Week '$WEEK' '$YEAR'\n**Project:** Boat Booking Service\n**Week Period:** '$(date -d 'monday' +'%B %d')' - '$(date +'%B %d, %Y')'\n\n## 📊 **Week Overview**\n- Development days: [X]\n- Major accomplishments: [Add here]\n- Challenges overcome: [Add here]\n\n## 🎯 **Key Achievements**\n- [Add achievements]\n\n## 📈 **Progress Metrics**\n- Features completed: [X]\n- Technical debt addressed: [Add here]\n- Performance improvements: [Add here]\n\n## 📅 **Next Week Planning**\n- Priority objectives: [Add here]\n- Known blockers: [Add here]\n\n---\n**Generated:** '$(date +'%Y-%m-%d %H:%M:%S')' > \"$FILENAME\"; echo '✅ Weekly summary template created: '$FILENAME; code \"$FILENAME\""
+			],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"problemMatcher": [],
+			"detail": "Generate weekly summary template"
+		}
+	]
+}

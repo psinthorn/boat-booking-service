@@ -1,0 +1,139 @@
+# Docker Compose for Boat Booking System
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: boat-booking-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: boat_booking
+      POSTGRES_USER: boat_user
+      POSTGRES_PASSWORD: boat_password_123
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    networks:
+      - boat-booking-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boat_user -d boat_booking"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Next.js Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: boat-booking-app
+    restart: unless-stopped
+    environment:
+      # Database Configuration
+      DATABASE_URL: postgresql://boat_user:boat_password_123@postgres:5432/boat_booking
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: boat_booking
+      DB_USER: boat_user
+      DB_PASS: boat_password_123
+      
+      # NextAuth Configuration
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: your-super-secret-key-change-in-production
+      
+      # Application Settings
+      NODE_ENV: production
+      PORT: 3000
+      
+      # PayPal Configuration (sandbox - change for production)
+      PAYPAL_CLIENT_ID: your-paypal-client-id
+      PAYPAL_CLIENT_SECRET: your-paypal-client-secret
+      PAYPAL_ENVIRONMENT: sandbox
+      
+      # LINE Bot Configuration
+      LINE_CHANNEL_ACCESS_TOKEN: your-line-channel-access-token
+      LINE_CHANNEL_SECRET: your-line-channel-secret
+      
+      # Email Configuration (using SMTP as default)
+      EMAIL_PROVIDER: smtp
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: 587
+      SMTP_USER: your-email@gmail.com
+      SMTP_PASS: your-app-password
+      
+      # SMS Configuration
+      TWILIO_ACCOUNT_SID: your-twilio-account-sid
+      TWILIO_AUTH_TOKEN: your-twilio-auth-token
+      TWILIO_PHONE_NUMBER: +1234567890
+      
+      # Google Sheets Configuration
+      GOOGLE_SHEETS_SERVICE_ACCOUNT: your-service-account-json
+      GOOGLE_SHEETS_SPREADSHEET_ID: your-spreadsheet-id
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./logs:/usr/src/app/logs
+    networks:
+      - boat-booking-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis for Session Storage (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: boat-booking-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - boat-booking-network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin for Database Management (Development)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: boat-booking-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@boatbooking.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - boat-booking-network
+    depends_on:
+      - postgres
+    profiles:
+      - development
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  boat-booking-network:
+    driver: bridge
