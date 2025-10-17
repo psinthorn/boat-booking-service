@@ -210,8 +210,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           </div>
         </div>
 
-        {/* Page content */}
-        <main className="py-6">
+        {/* Page content - Mobile optimized */}
+        <main className="py-6 safe-bottom">
           <div className="px-4 sm:px-6 lg:px-8">
             {children}
           </div>

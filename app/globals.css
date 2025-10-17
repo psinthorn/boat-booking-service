@@ -1,1 +1,393 @@
 @import "tailwindcss";
+
+/* ===== MOBILE-FIRST BASE STYLES ===== */
+
+/* Mobile viewport optimization */
+html {
+  /* Prevent zoom on input focus in iOS */
+  -webkit-text-size-adjust: 100%;
+  /* Smooth scrolling for mobile navigation */
+  scroll-behavior: smooth;
+  /* Use dynamic viewport height on mobile */
+  height: 100dvh;
+}
+
+body {
+  /* Mobile-optimized font rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent overscroll bounce on iOS */
+  overscroll-behavior: none;
+  /* Mobile-first typography */
+  font-size: 16px; /* Prevent iOS zoom on form inputs */
+  line-height: 1.5;
+  /* Touch scroll momentum */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== TOUCH-FRIENDLY INTERACTIONS ===== */
+
+/* Larger touch targets for mobile */
+button, 
+[role="button"], 
+input[type="submit"], 
+input[type="button"],
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch feedback for interactive elements */
+button:active,
+[role="button"]:active,
+.touch-feedback:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease-in-out;
+}
+
+/* Remove default button styles and add mobile-friendly ones */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Focus styles optimized for mobile */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== MOBILE FORM OPTIMIZATIONS ===== */
+
+/* Prevent zoom on form inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 12px 16px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  touch-action: manipulation;
+}
+
+/* Mobile input focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: none;
+}
+
+/* Mobile-friendly checkboxes and radio buttons */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+/* ===== MOBILE TYPOGRAPHY ===== */
+
+/* Responsive heading sizes */
+h1 {
+  font-size: 1.875rem; /* 30px */
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.5rem; /* 24px */
+  line-height: 1.3;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.4;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+h4 {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.4;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Larger headings for desktop */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.25rem; /* 36px */
+  }
+  
+  h2 {
+    font-size: 1.875rem; /* 30px */
+  }
+  
+  h3 {
+    font-size: 1.5rem; /* 24px */
+  }
+}
+
+/* Mobile-optimized paragraph spacing */
+p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* ===== MOBILE SCROLLING & OVERFLOW ===== */
+
+/* Hide scrollbars but keep functionality */
+.scroll-mobile {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-mobile::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth scrolling for mobile */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== MOBILE LOADING STATES ===== */
+
+/* Mobile-friendly loading spinner */
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #f3f4f6;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== MOBILE SAFE AREAS ===== */
+
+/* Support for notched devices */
+.safe-area {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* ===== MOBILE ANIMATIONS ===== */
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile-optimized fade animations */
+.fade-in-mobile {
+  animation: fadeInMobile 0.3s ease-out;
+}
+
+@keyframes fadeInMobile {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== MOBILE TABLE STYLES ===== */
+
+/* Responsive table wrapper */
+.table-mobile {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile table cells */
+.table-mobile table {
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.table-mobile th,
+.table-mobile td {
+  white-space: nowrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table-mobile th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* ===== MOBILE MODALS & OVERLAYS ===== */
+
+/* Mobile-optimized modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  touch-action: none;
+}
+
+/* Mobile modal container */
+.modal-mobile {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 16px 16px 0 0;
+  max-height: 90vh;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  touch-action: pan-y;
+  overflow-y: auto;
+  z-index: 1001;
+}
+
+.modal-mobile.open {
+  transform: translateY(0);
+}
+
+/* ===== MOBILE NAVIGATION ===== */
+
+/* Mobile hamburger menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-out;
+  z-index: 1000;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* ===== MOBILE CARDS ===== */
+
+/* Mobile-optimized card component */
+.card-mobile {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  margin-bottom: 16px;
+  touch-action: manipulation;
+  transition: box-shadow 0.2s ease-out;
+}
+
+.card-mobile:active {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== MOBILE UTILITY CLASSES ===== */
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+}
+
+/* Show only on mobile */
+.mobile-only {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* Mobile text sizing */
+.text-mobile-sm {
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.text-mobile-base {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.text-mobile-lg {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-block {
+    display: block !important;
+  }
+}
