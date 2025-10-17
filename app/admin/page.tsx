@@ -24,10 +24,10 @@ async function getDashboardData() {
       query('SELECT COUNT(*) as count FROM bookings'),
       
       // Total revenue
-      query('SELECT SUM(total_amount) as total FROM bookings WHERE payment_status = "PAID"'),
+      query('SELECT SUM(total_amount) as total FROM bookings WHERE payment_status = \'PAID\''),
       
       // Active customers
-      query('SELECT COUNT(DISTINCT customer_id) as count FROM bookings WHERE created_at >= date("now", "-30 days")'),
+      query('SELECT COUNT(DISTINCT customer_id) as count FROM bookings WHERE created_at >= date(\'now\', \'-30 days\')'),
       
       // Upcoming tours
       query(`
@@ -77,12 +77,13 @@ async function getDashboardData() {
         SELECT 
           'booking' as type,
           'New booking: ' || ti.name as title,
-          'Booked by ' || b.customer_name || ' for ' || date(ts.departure_time) as description,
+          'Booked by ' || c.name || ' for ' || date(ts.departure_time) as description,
           datetime(b.created_at) as timestamp,
-          b.customer_name as user,
+          c.name as user,
           b.total_amount as amount,
           b.id as activity_id
         FROM bookings b
+        JOIN customers c ON b.customer_id = c.id
         JOIN tour_schedules ts ON b.tour_schedule_id = ts.id
         JOIN tour_items ti ON ts.tour_item_id = ti.id
         ORDER BY b.created_at DESC

@@ -54,6 +54,12 @@ export enum Permission {
   DELETE_REVIEW = 'delete_review',
   RESPOND_TO_REVIEW = 'respond_to_review',
   
+  // Contact permissions
+  VIEW_CONTACTS = 'view_contacts',
+  MANAGE_CONTACTS = 'manage_contacts',
+  RESPOND_TO_CONTACT = 'respond_to_contact',
+  DELETE_CONTACT = 'delete_contact',
+  
   // Settings permissions
   VIEW_SETTINGS = 'view_settings',
   UPDATE_SETTINGS = 'update_settings',
@@ -120,6 +126,12 @@ export const rolePermissions: Record<Role, Permission[]> = {
     Permission.DELETE_REVIEW,
     Permission.RESPOND_TO_REVIEW,
     
+    // Contacts
+    Permission.VIEW_CONTACTS,
+    Permission.MANAGE_CONTACTS,
+    Permission.RESPOND_TO_CONTACT,
+    Permission.DELETE_CONTACT,
+    
     // Settings (limited)
     Permission.VIEW_SETTINGS,
     Permission.UPDATE_SETTINGS,
@@ -165,6 +177,11 @@ export const rolePermissions: Record<Role, Permission[]> = {
     Permission.VIEW_REVIEWS,
     Permission.MODERATE_REVIEWS,
     Permission.RESPOND_TO_REVIEW,
+    
+    // Contacts
+    Permission.VIEW_CONTACTS,
+    Permission.MANAGE_CONTACTS,
+    Permission.RESPOND_TO_CONTACT,
     
     // Export data
     Permission.EXPORT_DATA
@@ -309,6 +326,18 @@ export function getAccessibleNavigation(userRole: string) {
       href: '/admin/payments', 
       permission: Permission.VIEW_PAYMENTS,
       section: 'payments'
+    },
+    { 
+      name: 'Contact Management', 
+      href: '/admin/contact-management', 
+      permission: Permission.MANAGE_CONTACTS,
+      section: 'communication'
+    },
+    { 
+      name: 'Weather Dashboard', 
+      href: '/admin/weather', 
+      permission: Permission.VIEW_DASHBOARD,
+      section: 'operations'
     },
     { 
       name: 'Settings', 

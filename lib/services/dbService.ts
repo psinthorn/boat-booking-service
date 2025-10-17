@@ -568,7 +568,7 @@ export const analyticsService = {
     const totalBookings = (totalBookingsStmt.get() as { count: number }).count;
 
     // Total revenue (only paid bookings)
-    const revenueStmt = db.prepare('SELECT COALESCE(SUM(total_amount), 0) as revenue FROM bookings WHERE payment_status = "PAID"');
+    const revenueStmt = db.prepare('SELECT COALESCE(SUM(total_amount), 0) as revenue FROM bookings WHERE payment_status = \'PAID\'');
     const totalRevenue = (revenueStmt.get() as { revenue: number }).revenue;
 
     // Active customers (customers with bookings in last 30 days)

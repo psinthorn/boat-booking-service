@@ -40,6 +40,10 @@ export async function query(text: string, params?: any[]): Promise<any> {
       // Convert PostgreSQL-style parameterized queries ($1, $2) to SQLite style (?, ?)
       const sqliteQuery = text.replace(/\$(\d+)/g, '?');
       
+      if (!sqliteDb) {
+        throw new Error('SQLite database not initialized');
+      }
+      
       if (sqliteQuery.toLowerCase().trim().startsWith('select')) {
         // For SELECT queries, return rows in PostgreSQL-compatible format
         const stmt = sqliteDb.prepare(sqliteQuery);
