@@ -20,7 +20,8 @@ import {
   Star,
   Bell,
   User,
-  ChevronDown
+  ChevronDown,
+  BookOpen
 } from 'lucide-react';
 import useRBAC from '@/hooks/useRBAC';
 
@@ -241,6 +242,7 @@ function AdminSidebar({ navigation, onSignOut }: AdminSidebarProps) {
     'Reviews': Star,
     'Payments': CreditCard,
     'Settings': Settings,
+    'Documentation': BookOpen,
   };
 
   return (

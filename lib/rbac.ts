@@ -252,6 +252,8 @@ export function canAccessSection(userRole: string, section: string): boolean {
       return hasPermission(userRole, Permission.VIEW_PAYMENTS);
     case 'settings':
       return hasPermission(userRole, Permission.VIEW_SETTINGS);
+    case 'documentation':
+      return hasPermission(userRole, Permission.VIEW_DASHBOARD);
     default:
       return false;
   }
@@ -313,6 +315,12 @@ export function getAccessibleNavigation(userRole: string) {
       href: '/admin/settings', 
       permission: Permission.VIEW_SETTINGS,
       section: 'settings'
+    },
+    { 
+      name: 'Documentation', 
+      href: '/admin/documentation', 
+      permission: Permission.VIEW_DASHBOARD,
+      section: 'documentation'
     }
   ];
 
