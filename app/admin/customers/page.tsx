@@ -7,18 +7,19 @@ async function getCustomersData() {
   try {
     const customersResult = await query(`
       SELECT 
-        b.customer_name,
-        b.customer_email,
-        b.customer_phone,
+        c.name as customer_name,
+        c.email as customer_email,
+        c.phone as customer_phone,
         COUNT(b.id) as total_bookings,
         SUM(b.total_amount) as total_spent,
         MIN(b.created_at) as first_booking,
         MAX(b.created_at) as last_booking,
         AVG(b.total_amount) as avg_booking_value,
-        SUM(CASE WHEN b.status = 'confirmed' THEN 1 ELSE 0 END) as confirmed_bookings,
-        SUM(CASE WHEN b.status = 'cancelled' THEN 1 ELSE 0 END) as cancelled_bookings
+        SUM(CASE WHEN b.booking_status = 'CONFIRMED' THEN 1 ELSE 0 END) as confirmed_bookings,
+        SUM(CASE WHEN b.booking_status = 'CANCELLED' THEN 1 ELSE 0 END) as cancelled_bookings
       FROM bookings b
-      GROUP BY b.customer_email, b.customer_name, b.customer_phone
+      JOIN customers c ON b.customer_id = c.id
+      GROUP BY c.email, c.name, c.phone
       ORDER BY total_spent DESC
     `);
 

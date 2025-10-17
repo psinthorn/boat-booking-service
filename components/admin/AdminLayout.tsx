@@ -20,7 +20,8 @@ import {
   Star,
   Bell,
   User,
-  ChevronDown
+  ChevronDown,
+  BookOpen
 } from 'lucide-react';
 import useRBAC from '@/hooks/useRBAC';
 
@@ -210,8 +211,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           </div>
         </div>
 
-        {/* Page content */}
-        <main className="py-6">
+        {/* Page content - Mobile optimized */}
+        <main className="py-6 safe-bottom">
           <div className="px-4 sm:px-6 lg:px-8">
             {children}
           </div>
@@ -241,6 +242,7 @@ function AdminSidebar({ navigation, onSignOut }: AdminSidebarProps) {
     'Reviews': Star,
     'Payments': CreditCard,
     'Settings': Settings,
+    'Documentation': BookOpen,
   };
 
   return (

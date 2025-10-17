@@ -36,7 +36,8 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "sqlite3": "^5.1.7",
-    "twilio": "^5.10.3"
+    "twilio": "^5.10.3",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

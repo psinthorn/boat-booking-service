@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { ContactEmailData } from '@/lib/types/contact';
 
 interface EmailOptions {
   to: string;
@@ -365,6 +366,228 @@ The Boat Booking Service Team
       html: welcomeHTML,
       text: welcomeText,
     });
+  }
+
+  /**
+   * Send notification to admin about new contact form submission
+   */
+  async sendAdminNotification(data: ContactEmailData): Promise<boolean> {
+    try {
+      const adminEmail = process.env.ADMIN_EMAIL || 'admin@boatbooking.com';
+      
+      const subject = `New Contact Form Submission - ${data.customerName}`;
+      
+      const html = this.generateAdminEmailTemplate(data);
+      
+      return this.sendEmail({
+        to: adminEmail,
+        subject,
+        html,
+      });
+    } catch (error) {
+      console.error('Failed to send admin notification:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Send confirmation email to customer
+   */
+  async sendCustomerConfirmation(data: ContactEmailData): Promise<boolean> {
+    try {
+      const subject = 'Thank you for contacting us - Boat Booking Service';
+      
+      const html = this.generateCustomerEmailTemplate(data);
+      
+      return this.sendEmail({
+        to: data.customerEmail,
+        subject,
+        html,
+      });
+    } catch (error) {
+      console.error('Failed to send customer confirmation:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Generate admin notification email template
+   */
+  private generateAdminEmailTemplate(data: ContactEmailData): string {
+    return `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>
+          body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: #2563eb; color: white; padding: 20px; text-align: center; }
+          .content { padding: 20px; background: #f8f9fa; }
+          .section { margin-bottom: 20px; }
+          .label { font-weight: bold; color: #2563eb; }
+          .value { margin-bottom: 10px; }
+          .message { background: white; padding: 15px; border-left: 4px solid #2563eb; }
+          .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1>New Contact Form Submission</h1>
+          </div>
+          
+          <div class="content">
+            <div class="section">
+              <div class="label">Customer Information:</div>
+              <div class="value">Name: ${data.customerName}</div>
+              <div class="value">Email: ${data.customerEmail}</div>
+              ${data.phone ? `<div class="value">Phone: ${data.phone}</div>` : ''}
+            </div>
+
+            ${data.tourInterest ? `
+            <div class="section">
+              <div class="label">Tour Interest:</div>
+              <div class="value">${data.tourInterest}</div>
+            </div>
+            ` : ''}
+
+            ${data.preferredDate ? `
+            <div class="section">
+              <div class="label">Preferred Date:</div>
+              <div class="value">${new Date(data.preferredDate).toLocaleDateString()}</div>
+            </div>
+            ` : ''}
+
+            ${data.groupSize ? `
+            <div class="section">
+              <div class="label">Group Size:</div>
+              <div class="value">${data.groupSize}</div>
+            </div>
+            ` : ''}
+
+            <div class="section">
+              <div class="label">Preferred Contact Method:</div>
+              <div class="value">${data.contactPreference === 'email' ? 'Email' : 'Phone'}</div>
+            </div>
+
+            <div class="section">
+              <div class="label">Message:</div>
+              <div class="message">${data.message.replace(/\n/g, '<br>')}</div>
+            </div>
+
+            <div class="section">
+              <div class="label">Submission Details:</div>
+              <div class="value">Submission ID: #${data.submissionId}</div>
+              <div class="value">Submitted: ${new Date(data.submittedAt).toLocaleString()}</div>
+            </div>
+          </div>
+
+          <div class="footer">
+            <p>You can respond to this inquiry by replying to this email or managing it in the admin dashboard.</p>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+  }
+
+  /**
+   * Generate customer confirmation email template
+   */
+  private generateCustomerEmailTemplate(data: ContactEmailData): string {
+    return `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <style>
+          body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: linear-gradient(135deg, #2563eb, #059669); color: white; padding: 30px; text-align: center; }
+          .content { padding: 30px; background: #f8f9fa; }
+          .section { margin-bottom: 25px; }
+          .highlight { background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #2563eb; }
+          .contact-info { background: white; padding: 20px; border-radius: 8px; }
+          .footer { text-align: center; padding: 20px; color: #666; }
+          .btn { display: inline-block; background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin: 10px 0; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1>Thank You for Contacting Us!</h1>
+            <p>We've received your inquiry and will respond within 2 hours</p>
+          </div>
+          
+          <div class="content">
+            <div class="section">
+              <h2>Hello ${data.customerName.split(' ')[0]}!</h2>
+              <p>Thank you for your interest in our boat tours. We're excited to help you plan an amazing experience on the water!</p>
+            </div>
+
+            <div class="section">
+              <div class="highlight">
+                <h3>Your Inquiry Summary:</h3>
+                ${data.tourInterest ? `<p><strong>Tour Interest:</strong> ${data.tourInterest}</p>` : ''}
+                ${data.preferredDate ? `<p><strong>Preferred Date:</strong> ${new Date(data.preferredDate).toLocaleDateString()}</p>` : ''}
+                ${data.groupSize ? `<p><strong>Group Size:</strong> ${data.groupSize}</p>` : ''}
+                <p><strong>Preferred Contact:</strong> ${data.contactPreference === 'email' ? 'Email' : 'Phone'}</p>
+                <p><strong>Reference ID:</strong> #${data.submissionId}</p>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>What Happens Next?</h3>
+              <p>Our booking specialists will review your inquiry and get back to you within <strong>2 hours</strong> during business hours (6:00 AM - 8:00 PM). We'll provide:</p>
+              <ul>
+                <li>Tour availability for your preferred date</li>
+                <li>Detailed itinerary and pricing information</li>
+                <li>Answers to any questions you may have</li>
+                <li>Booking assistance if you're ready to reserve</li>
+              </ul>
+            </div>
+
+            <div class="section">
+              <div class="contact-info">
+                <h3>Need Immediate Assistance?</h3>
+                <p>If you have urgent questions or need to speak with someone right away:</p>
+                <p><strong>Phone:</strong> +1 (555) 123-BOAT</p>
+                <p><strong>Email:</strong> info@boatbooking.com</p>
+                <p><strong>Hours:</strong> Mon-Sun: 6:00 AM - 8:00 PM</p>
+              </div>
+            </div>
+
+            <div class="section" style="text-align: center;">
+              <a href="${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/tours" class="btn">
+                Browse Our Tours
+              </a>
+            </div>
+          </div>
+
+          <div class="footer">
+            <p>Thank you for choosing our boat tour service!</p>
+            <p>Follow us on social media for the latest updates and special offers.</p>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+  }
+
+  /**
+   * Send both admin notification and customer confirmation
+   */
+  async sendContactFormEmails(data: ContactEmailData): Promise<{
+    adminSent: boolean;
+    customerSent: boolean;
+  }> {
+    const [adminSent, customerSent] = await Promise.all([
+      this.sendAdminNotification(data),
+      this.sendCustomerConfirmation(data)
+    ]);
+
+    return { adminSent, customerSent };
   }
 }
 

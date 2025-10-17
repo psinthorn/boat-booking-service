@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AdminLayout from '@/components/admin/AdminLayout';
+import MobileDataTable from '@/components/ui/MobileDataTable';
 import useRBAC, { PermissionGate } from '@/hooks/useRBAC';
 import { Permission } from '@/lib/rbac';
 import { 
@@ -340,126 +341,127 @@ export default function BoatsPage() {
           </div>
         </div>
 
-        {/* Boats table */}
-        <div className="bg-white shadow rounded-lg overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Boat
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Type & Capacity
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Rates
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Maintenance
-                  </th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {filteredBoats.map((boat) => (
-                  <tr key={boat.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div>
-                        <div className="text-sm font-medium text-gray-900">{boat.name}</div>
-                        <div className="text-sm text-gray-500">{boat.description}</div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{boat.type}</div>
-                      <div className="text-sm text-gray-500">{boat.capacity} passengers</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">${boat.hourly_rate}/hr</div>
-                      <div className="text-sm text-gray-500">${boat.daily_rate}/day</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      {getStatusBadge(boat.is_active)}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      {getMaintenanceBadge(boat.maintenance_status)}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <div className="flex items-center justify-end space-x-2">
-                        {/* View action - available to all users with view permission */}
-                        <Link
-                          href={`/admin/boats/${boat.id}`}
-                          className="text-blue-600 hover:text-blue-900"
-                          title="View Details"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Link>
-                        
-                        {/* Edit action - only for users with update permission */}
-                        <PermissionGate permission={Permission.UPDATE_BOAT}>
-                          <Link
-                            href={`/admin/boats/${boat.id}/edit`}
-                            className="text-green-600 hover:text-green-900"
-                            title="Edit Boat"
-                          >
-                            <Edit className="h-4 w-4" />
-                          </Link>
-                        </PermissionGate>
-                        
-                        {/* Delete action - only for users with delete permission */}
-                        <PermissionGate permission={Permission.DELETE_BOAT}>
-                          <button
-                            onClick={() => setDeleteConfirm({ show: true, boatId: boat.id })}
-                            className="text-red-600 hover:text-red-900"
-                            title="Delete Boat"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </PermissionGate>
-                        
-                        {/* Maintenance action - for users with maintenance permission */}
-                        <PermissionGate permission={Permission.MAINTAIN_BOAT}>
-                          <button
-                            className="text-orange-600 hover:text-orange-900"
-                            title="Maintenance"
-                          >
-                            <Settings className="h-4 w-4" />
-                          </button>
-                        </PermissionGate>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {filteredBoats.length === 0 && (
-            <div className="text-center py-12">
-              <Ship className="mx-auto h-12 w-12 text-gray-400" />
-              <h3 className="mt-2 text-sm font-medium text-gray-900">No boats found</h3>
-              <p className="mt-1 text-sm text-gray-500">
-                {searchTerm || statusFilter || maintenanceFilter ? 'Try adjusting your search criteria.' : 'Get started by adding your first boat.'}
-              </p>
-              {!searchTerm && !statusFilter && !maintenanceFilter && (
-                <div className="mt-6">
-                  <Link
-                    href="/admin/boats/new"
-                    className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
-                  >
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add Boat
-                  </Link>
+        {/* Mobile-Responsive Data Table */}
+        <MobileDataTable
+          data={filteredBoats}
+          columns={[
+            {
+              key: 'name',
+              label: 'Boat Name',
+              mobileLabel: 'Name',
+              priority: 'high',
+              sortable: true,
+              render: (value: string, row: Boat) => (
+                <div>
+                  <div className="text-sm font-medium text-gray-900">{value}</div>
+                  <div className="text-sm text-gray-500 md:hidden">{row.description}</div>
                 </div>
-              )}
+              )
+            },
+            {
+              key: 'type',
+              label: 'Type & Capacity',
+              mobileLabel: 'Type',
+              priority: 'high',
+              render: (value: string, row: Boat) => (
+                <div>
+                  <div className="text-sm text-gray-900">{value}</div>
+                  <div className="text-sm text-gray-500">{row.capacity} passengers</div>
+                </div>
+              )
+            },
+            {
+              key: 'daily_rate',
+              label: 'Rates',
+              mobileLabel: 'Rate',
+              priority: 'high',
+              sortable: true,
+              render: (value: number, row: Boat) => (
+                <div>
+                  <div className="text-sm text-gray-900">${row.hourly_rate}/hr</div>
+                  <div className="text-sm text-gray-500">${value}/day</div>
+                </div>
+              )
+            },
+            {
+              key: 'is_active',
+              label: 'Status',
+              mobileLabel: 'Status',
+              priority: 'medium',
+              render: (value: boolean) => getStatusBadge(value)
+            },
+            {
+              key: 'maintenance_status',
+              label: 'Maintenance',
+              mobileLabel: 'Maintenance',
+              priority: 'medium',
+              render: (value: string) => getMaintenanceBadge(value)
+            },
+            {
+              key: 'description',
+              label: 'Description',
+              priority: 'low',
+              className: 'hidden md:table-cell',
+              render: (value: string) => (
+                <div className="text-sm text-gray-500 max-w-xs truncate" title={value}>
+                  {value}
+                </div>
+              )
+            }
+          ]}
+          actions={(row: Boat) => (
+            <div className="flex items-center justify-end space-x-2">
+              {/* View action - available to all users with view permission */}
+              <Link
+                href={`/admin/boats/${row.id}`}
+                className="text-primary-600 hover:text-primary-900 touch-target p-1"
+                title="View Details"
+              >
+                <Eye className="h-4 w-4" />
+              </Link>
+              
+              {/* Edit action - only for users with update permission */}
+              <PermissionGate permission={Permission.UPDATE_BOAT}>
+                <Link
+                  href={`/admin/boats/${row.id}/edit`}
+                  className="text-success-600 hover:text-success-900 touch-target p-1"
+                  title="Edit Boat"
+                >
+                  <Edit className="h-4 w-4" />
+                </Link>
+              </PermissionGate>
+              
+              {/* Delete action - only for users with delete permission */}
+              <PermissionGate permission={Permission.DELETE_BOAT}>
+                <button
+                  onClick={() => setDeleteConfirm({ show: true, boatId: row.id })}
+                  className="text-error-600 hover:text-error-900 touch-target p-1"
+                  title="Delete Boat"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </PermissionGate>
+              
+              {/* Maintenance action - for users with maintenance permission */}
+              <PermissionGate permission={Permission.MAINTAIN_BOAT}>
+                <button
+                  className="text-warning-600 hover:text-warning-900 touch-target p-1"
+                  title="Maintenance"
+                >
+                  <Settings className="h-4 w-4" />
+                </button>
+              </PermissionGate>
             </div>
           )}
-        </div>
+          searchable
+          exportable
+          loading={loading}
+          emptyMessage={
+            searchTerm || statusFilter || maintenanceFilter 
+              ? 'No boats match your search criteria.' 
+              : 'No boats found. Get started by adding your first boat.'
+          }
+        />
       </div>
     </AdminLayout>
   );
